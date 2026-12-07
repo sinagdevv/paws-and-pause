@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paws &amp; Pause | Cat Café Reservations</title>
+  <meta name="description" content="Reserve a cozy cat café session at Paws &amp; Pause. A demo reservation page, A little paws from reality.">
+  <link rel="icon" href="./assets/icons/paw.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Paws &amp; Pause, home">
+        <img src="./assets/icons/paw.svg" alt="" width="32" height="32">
+        <span class="brand-name">paws &amp; pause.</span>
+      </a>
+      <p class="descriptor">THE CAT CAFÉ</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="hero-text">
+        <p class="eyebrow">YOUR COZY LITTLE ESCAPE</p>
+        <h1 id="page-title">You've got to be<br> kitten me.</h1>
+        <p class="lead">Good coffee, soft paws, and a well-deserved break. Reserve a cozy moment with our furry little friends.</p>
+      </div>
+
+      <div class="illustration">
+        <img class="cat" src="./assets/illustrations/sleeping-cat.svg" alt="An orange cat curled up asleep on a pink cushion, with little z's floating above." width="320" height="200">
+        <img class="trail" src="./assets/illustrations/paw-trail.svg" alt="" width="120" height="56">
+      </div>
+
+      <section class="rules" aria-labelledby="rules-title">
+        <h2 id="rules-title">House rules</h2>
+        <ul>
+          <li><img src="./assets/icons/guests.svg" alt="" width="24" height="24"><span>Up to 4 guests per reservation.</span></li>
+          <li><img src="./assets/icons/clock.svg" alt="" width="24" height="24"><span>Each session lasts 60 minutes.</span></li>
+          <li><img src="./assets/icons/heart.svg" alt="" width="24" height="24"><span>Be gentle with our furry friends.</span></li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="card" aria-labelledby="form-title">
+      <div class="form-head">
+        <h2 id="form-title">Book your little escape.</h2>
+        <p>Fill in your details to reserve your cat café session.</p>
+      </div>
+
+      <p class="demo-note">
+        <img src="./assets/icons/note.svg" alt="" width="24" height="24">
+        <span>Demo only: this page does not contact a real café.</span>
+      </p>
+
+      <form id="reservation-form">
+        <div class="fields">
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input type="text" id="full-name" name="fullName" autocomplete="name" placeholder="Your full name" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="reservation-date">Reservation date</label>
+              <input type="date" id="reservation-date" name="date" required>
+            </div>
+            <div class="field">
+              <label for="time-slot">Preferred time slot</label>
+              <select id="time-slot" name="time" required>
+                <option value="" selected disabled>Select a time</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="15:00">3:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guests">Number of guests</label>
+            <input type="number" id="guests" name="guests" inputmode="numeric" step="any" placeholder="e.g., 2" required>
+          </div>
+          <div class="field">
+            <label for="requests">Special requests (optional)</label>
+            <textarea id="requests" name="requests" rows="3" maxlength="300" placeholder="Anything we should know?"></textarea>
+          </div>
+        </div>
+
+        <div class="tail">
+          <button type="submit" class="btn btn-primary">Reserve my paws-time</button>
+          <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Paws &amp; Pause © 2026 · Made for cat lovers.</p>
+  </footer>
+
+  <!-- Feedback templates: cloned by script.js; user text is only ever added with textContent -->
+  <template id="tpl-error">
+    <div class="feedback feedback-error">
+      <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+      <div class="feedback-text">
+        <p class="feedback-title">Please check your reservation</p>
+        <p class="feedback-message"></p>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-success">
+    <div class="confirmation">
+      <div class="feedback feedback-success" tabindex="-1">
+        <div class="success-head">
+          <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>
+          <div class="feedback-text">
+            <h3 class="success-title">You're pawsitively booked!</h3>
+            <p class="success-desc">Your little escape is ready.</p>
+          </div>
+        </div>
+        <p class="demo-confirm">Demo confirmation — no real reservation was made.</p>
+        <dl class="summary">
+          <div><dt>Name</dt><dd data-field="name"></dd></div>
+          <div><dt>Email</dt><dd data-field="email"></dd></div>
+          <div><dt>Date</dt><dd data-field="date"></dd></div>
+          <div><dt>Time</dt><dd data-field="time"></dd></div>
+          <div><dt>Guests</dt><dd data-field="guests"></dd></div>
+          <div data-requests><dt>Requests</dt><dd data-field="requests"></dd></div>
+        </dl>
+      </div>
+      <button type="button" class="btn btn-secondary" data-action="reset">Make another reservation</button>
+    </div>
+  </template>
+</body>
+</html>
