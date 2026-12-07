@@ -94,11 +94,12 @@ One issue found and fixed during parity: the first CSS version had a 98px textar
 - The 1.5px input border renders as 1px on standard (1x) displays, because browsers round border widths down to whole device pixels. Figma draws 1.5px.
 
 ## Live website QA (GitHub Pages)
-**URL:** https://sinagdevv.github.io/paws-and-pause/ (tested 2026-12-07)
+**URL:** https://sinagdevv.github.io/paws-and-pause/ (repository recreated and redeployed, retested 2026-12-07)
 
 - GitHub Pages build status: `built`; the URL returned HTTP 200.
-- The same 43 automated checks were run against the live URL in a fresh browser context (no cookies, no cache): **43 of 43 passed**. That covers CSS and JavaScript loading, fonts (Outfit, DM Sans) and all 7 images loading, no 4xx/failed requests, no console errors or warnings, the invalid submission (error shown, values kept), the corrected submission (confirmation shown), and no horizontal overflow from 320px to 1920px.
-- **Screenshot 4** (`screenshots/screenshot-4-live-success.png`) is a real capture of a headed Chromium window with the live URL in the address bar after a successful submission with the sample data. It is an unedited crop of the screen capture: no address bar was added or overlaid. The window is Chromium launched by test automation, in a fresh context (similar to a private window, but not Chrome's Incognito mode).
+- The same 43 automated checks were run against the redeployed live URL in a fresh browser context (no cookies, no cache): **43 of 43 passed**. That covers CSS and JavaScript loading, fonts (Outfit, DM Sans) and all 7 images loading, no 4xx/failed requests, no console errors or warnings, the invalid submission (error shown, values kept), the corrected submission (confirmation shown), and no horizontal overflow from 320px to 1920px.
+- A real Chrome Incognito window was also driven against the redeployed URL: 5 guests showed the custom error, the name stayed in the form, and 2 guests showed "You're pawsitively booked!".
+- **Screenshot 4** (`screenshots/screenshot-4-live-success.png`) is an unedited crop of a real screen capture of a Chrome Incognito window with the live URL in the address bar after a successful submission with the sample data. No address bar was added or overlaid. It was taken at the same URL before the repository was recreated. The site files have not changed since, so it matches the current deployment.
 
 ## Opening index.html directly from disk (file://)
 Testing the extracted ZIP over `file://` found a real bug: the two `<link rel="preload" as="font">` tags caused CORS errors in the console (the fonts still loaded through `@font-face`). I removed the preload tags. After the fix, `file://` has no console errors, no failed requests, all images load, both fonts load, and the 5-guest error and the corrected 2-guest success both work. (This check was run once, in Chromium.)
